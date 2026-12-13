@@ -1,6 +1,6 @@
 # Week 1, Day 1: What Cybersecurity Is
 
-**Date:** [write today's date]
+**Date:** [12 December 2026]
 
 ## What is cybersecurity?
 Cybersecurity is protecting systems, networks and data from theft, damage and unauthorized access.
