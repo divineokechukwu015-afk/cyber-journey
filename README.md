@@ -89,6 +89,105 @@ Other examples I solved:
 1. Turn on **File name extensions** in File Explorer.
 2. Check the sender and the email header before opening a file.
 3. Be suspicious of any file with two extensions.
+# Week 1, Day 4: Common Threats and Attacks
+
+**Date:** 15 December 2026
+
+## Revision: Days 1 to 3
+- **CIA triad:**
+  - **C = Confidentiality:** only authorized people can see the data. Example: a hacker gets into my email.
+  - **I = Integrity:** data stays accurate and unaltered. Example: a hacker changes my account details.
+  - **A = Availability:** systems and data are usable by all authorized users when needed. Example: a hacker locks me out of my social media account.
+- **Threat:** something that can cause harm. **Vulnerability:** a weakness.
+- **True positive:** a real attack, and an alert fired.
+- **False positive:** no attack, but an alert fired.
+- **False negative:** a real attack, but no alert fired. It is the most dangerous because nobody investigates.
+- **Switch:** connects devices inside one LAN and sends data only to the device that needs it. **Router:** connects different networks.
+- **DNS:** computers use IP addresses to find each other, but humans remember names, so DNS turns names into IP addresses.
+- **Binary:** put the place values (128 64 32 16 8 4 2 1) above the bits and read straight down. Examples: 00010100 = 20, and 45 = 00101101.
+
+## Malware (malicious software)
+
+| Type | What it does |
+|---|---|
+| **Virus** | Attaches to a file and spreads when the file is opened or shared. It needs a human action. |
+| **Worm** | Spreads by itself across a network. It needs no human action. |
+| **Trojan** | Looks useful but is actually harmful. It carries the malware inside, like `salary.pdf.exe`. |
+| **Ransomware** | Locks (encrypts) files and demands payment to release them. It hits **availability**. Modern ransomware often steals data first, so confidentiality is hit too. |
+| **Spyware / keylogger** | Secretly records activity or keystrokes. |
+| **Botnet** | Many infected devices controlled remotely by an attacker. |
+
+## Social engineering
+Social engineering is when attackers manipulate **people**, not computers, to get what they want. They use fear, urgency, trust and greed.
+
+- **Phishing:** fake emails. Example: "your account is blocked, click this link".
+- **Smishing:** fake SMS. Example: the fake GTBank "account blocked" message.
+- **Vishing:** fake voice calls. Example: a fake bank agent asking for my OTP.
+- **Spear phishing:** phishing aimed at one specific person.
+- **Pretexting:** inventing a believable story, like "I'm from IT, give me your password".
+- **Business email compromise (BEC):** pretending to be a boss or supplier to get money sent to the wrong account.
+
+**Example:** an email that looks like it comes from the boss says "send ₦2 million to this new account". This is **BEC**, and it threatens **integrity**, because the payment instruction is false and can't be trusted.
+
+**Defence:** verify the request through a separate channel, such as calling the boss on a known number. Never use the contact details inside the suspicious message.
+
+## Password attacks
+- **Brute force:** trying every possible password.
+- **Dictionary attack:** trying common passwords like `123456` and `password`.
+- **Credential stuffing:** an attacker takes username and password pairs leaked from one breached site and tries them on many other sites.
+- **Password spraying:** trying one common password against many accounts.
+
+**Why reusing passwords is dangerous:** one breach opens many accounts, because the same password already works everywhere I used it. My **email** is the most important account, since password resets for my other accounts go to it.
+
+## Network and web attacks (preview)
+- **DoS / DDoS:** flooding a service so real users can't reach it (availability).
+- **Man-in-the-middle:** sitting between two parties to read or change their traffic, common on public Wi-Fi.
+- **Spoofing:** faking an identity (an email sender, an IP address or a MAC address).
+- **SQL injection** and **XSS:** web attacks I will practise safely on legal labs in Month 3.
+
+## Multi-factor authentication (MFA)
+MFA asks for two or more **different kinds** of proof when I log in:
+- something I **know** (password)
+- something I **have** (an app code on my phone)
+- something I **am** (fingerprint or face)
+
+If a hacker steals my password, they still can't log in, because they don't have my phone. App-based codes are safer than SMS codes, because SMS can be intercepted or SIM-swapped.
+
+## How to stay safer
+1. Turn on **MFA** on important accounts.
+2. **Never reuse passwords.** Use a different one for every account.
+3. Use **long passwords or passphrases**. Length matters more than complexity. For example, four or five random words, at least 14 characters.
+4. Don't click links in unexpected messages. Verify through another channel.
+5. Keep my phone and computer updated.
+6. Back up important files (a corrective control against ransomware).
+7. Use a password manager.
+
+## Attacks and the CIA triad
+
+| Attack | Mainly hits |
+|---|---|
+| Phishing that steals a password, spyware | Confidentiality |
+| Tampering with records, BEC | Integrity |
+| Ransomware, DDoS | Availability |
+
+## Hands-on tasks (my results)
+- **haveibeenpwned result for my email:** 0 breaches found (not found in known breaches). This does not guarantee safety, so I still use unique passwords.
+- **Password plan:** done. Each important account gets a different, long password.
+- **Bitwarden (password manager):** installed.
+- **VirusTotal scan of https://www.wikipedia.org:** 0 out of 93 security vendors flagged it as malicious, so it is clean. Status 200 (page loaded normally), content type text/html, IP 208.80.153.224. Some vendors showed "Unrated", meaning they had no data on it, not that it was bad. VirusTotal is one piece of evidence and not a guarantee.
+
+## What I learned from the VirusTotal report
+- Read the **summary score** first (0 / 93).
+- A **status code 200** means the server answered normally.
+- "Unrated" means no opinion from that vendor, not "bad".
+- Check the **IP**, the **final URL** and the **community comments** for extra context.
+
+## Mistakes I fixed today
+- A = **Availability**, not "accessibility".
+- A **worm** spreads by itself. A **virus** needs a human action.
+- **Credential stuffing** uses leaked username and password pairs, not just personal details.
+- Write "business email compromise", not "bca".
+- A **false negative** is a real attack with **no** alert, not an alert.
 
 ## Hands-on tasks completed
 - Checked my system information with `msinfo32`.
