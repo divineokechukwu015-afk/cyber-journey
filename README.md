@@ -272,4 +272,22 @@ I stopped at Level 4 because I lost a password. I can rebuild the chain at any t
 
 ## Security links
 - Attackers abuse the same shell behaviour that confused me. **Command injection** attacks sneak spaces, quotes and dashes into places a program did not expect.
-- **Hidden files** (names that start with a dot) are
+- **Hidden files** (names that start with a dot) are a common place for settings, secrets and sometimes malware. Analysts look for them on purpose.
+- The commands I typed would appear in the server's **logs**, which a SOC analyst reads to see who did what and when.
+- Wireless connections can drop. My SSH login failed once with "connection closed", and I fixed it by trying again.
+
+## Password and screenshot habits
+- Passwords must **not** go on GitHub or in chat.
+- A public GitHub repo can be read by anyone, and attackers run **automated tools** that scan GitHub for leaked passwords and keys, often within minutes.
+- Deleting the file later does not fully fix it, because GitHub keeps the history. A leaked real password must be **changed immediately**.
+- Before sending a screenshot, check that no passwords are visible. Use `clear` first.
+- Write each password in a safe place the moment I find it. Real passwords belong in **Bitwarden**.
+
+## Ethics
+I only run commands against systems I own, labs built for practice (like Bandit), or systems where I have written permission. Running them on a server I do not own is illegal and unethical, even if I mean no harm.
+
+## Mistakes I fixed today
+- Bandit uses port **2220**, not 22.
+- `l` shows details, and `a` shows hidden files. They do not show a file's content. Only `cat` does that.
+- I should copy passwords carefully and save them straight away.
+- Write sentences in my own words, not copied.
