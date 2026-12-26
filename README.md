@@ -194,3 +194,82 @@ If a hacker steals my password, they still can't log in, because they don't have
 - Looked at running processes and performance in Task Manager.
 - Turned on file name extensions in File Explorer.
 - Practised binary conversion by hand.
+# Week 1, Day 5: Terminal, SSH and My First Linux Lab
+
+**Date:** 16 December 2026
+
+## Revision: Days 1 to 4
+- **CIA triad:** Confidentiality (only authorized people can see the data), Integrity (data stays accurate and unaltered), Availability (usable by all authorized users when needed).
+- **Virus vs worm:** a virus attaches to a file and needs a human action to spread. A worm spreads by itself.
+- **Binary:** put the place values (128 64 32 16 8 4 2 1) above the bits and read straight down.
+  - `00011010` = 16 + 8 + 2 = **26**
+  - 70 = 64 + 4 + 2 = `01000110`
+- **DNS (Domain Name System):** humans use names, but computers use IP addresses, so DNS turns names into IP addresses.
+
+## The terminal
+A terminal is where I type commands to the computer. Security people use it because it is fast, it can be scripted, and on many servers it is the only option.
+
+## SSH
+- **SSH** means **Secure Shell**. It lets me log in to another computer over the network and type commands there.
+- It is **encrypted**, so the data cannot be read while it travels. Older tools like Telnet sent everything, even passwords, as plain text.
+- SSH normally uses **port 22**. The Bandit practice server uses **port 2220**.
+- Command I used:
+
+```
+ssh bandit0@bandit.labs.overthewire.org -p 2220
+```
+
+- When I typed a password, nothing appeared on screen. That is normal.
+- The first time I connected, my computer asked if I trusted the server. It remembers the server after that.
+
+## Prompt breakdown
+`bandit0@bandit:~$`
+- `bandit0`: the user I am logged in as
+- `bandit`: the machine's name
+- `~`: my home folder
+- `$`: a normal user (a `#` would mean the root user)
+
+## DNS in action
+I ran `nslookup bandit.labs.overthewire.org`. DNS turned the name into the IP address `13.63.111.222`. My DNS server was `192.168.43.1`, which is different from the one on Day 3 (`192.168.18.1`), because I was on a different network. My IP changes between networks, but my MAC address stays the same.
+
+## Commands I used
+
+| Command | What it does |
+|---|---|
+| `pwd` | Shows where I am (my current folder) |
+| `ls` | Lists files in the current folder (hides names that start with a dot) |
+| `ls -la` | Lists **all** files, including hidden ones, with details |
+| `cd foldername` | Moves into a folder |
+| `cat filename` | Prints what is inside a file |
+| `clear` | Clears the screen |
+| `exit` | Logs out of the server |
+| Ctrl + C | Stops a running command |
+
+**What `-a` and `-l` mean:**
+- `-a` = **all**: shows hidden files too
+- `-l` = **long**: shows details about each item (owner, size, permissions, date)
+
+## Bandit levels I solved (no passwords here)
+
+**Level 0:** I used `cat readme` to read a file that held the next password.
+
+**Level 1: the file called `-`**
+- `cat -` seemed to freeze. It was not broken. To Linux, a lone `-` is a special symbol meaning "read from the keyboard", so `cat` was waiting for me to type something.
+- I stopped it with **Ctrl + C**.
+- The fix was `cat ./-`. The `./` means "in this folder", so the dash is read as a file name.
+
+**Level 2: spaces in the file name**
+- The file was `--spaces in this filename--`.
+- `cat spaces in this filename` failed with four errors, because the shell treats a space as a **separator**, so it looked for four separate files.
+- The fix was `cat "./--spaces in this filename--"`. The quotes group the words into one name, and the `./` stops the leading dashes being read as an option.
+
+**Level 3: the hidden file**
+- Plain `ls` showed an empty folder (`inhere`), because it hides names that start with a dot.
+- `ls -la` revealed a hidden file called `...Hiding-From-You`.
+- I read it with `cat ./...Hiding-From-You`.
+
+I stopped at Level 4 because I lost a password. I can rebuild the chain at any time, because Level 0's password is public.
+
+## Security links
+- Attackers abuse the same shell behaviour that confused me. **Command injection** attacks sneak spaces, quotes and dashes into places a program did not expect.
+- **Hidden files** (names that start with a dot) are
